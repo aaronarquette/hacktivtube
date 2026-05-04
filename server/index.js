@@ -1,9 +1,10 @@
 require('dotenv').config()
 const { ApolloServer } = require("@apollo/server")
 const { startStandaloneServer } = require('@apollo/server/standalone')
+const { userTypeDefs, userResolver } = require('./schemas/user')
 
-const typeDefs = []
-const resolvers = []
+const typeDefs = [userTypeDefs]
+const resolvers = [userResolver]
 
 const server = new ApolloServer({typeDefs, resolvers});
 
