@@ -1,4 +1,3 @@
-require('dotenv').config();
 const { MongoClient } = require('mongodb');
 const uri = process.env.DB_CONNECTION_URI;
 
