@@ -5,18 +5,24 @@ class UserModel {
     return database.collection("users");
   }
 
-  async static create(userData) {
-    await this.collection().insertOne(userData)
-    return userData;
+  static async create(userData) {
+    // insertOne response: an object key "insertedId" and value of ObjectId
+    let id = await this.collection().insertOne(userData)
+    return id.insertedId;
   }
 
-  async static findEmail(email) {
+  static async findByEmail(email) {
     const user = this.collection().findOne({email})
     return user;
   }
 
-  async static findUsername(username) {
+  static async findByUsername(username) {
     const user = this.collection().findOne({username})
+    return user;
+  }
+
+  static async findById(_id) {
+    const user = this.collection().findOne({_id})
     return user;
   }
 };

@@ -6,15 +6,21 @@ const UserModel = require("../models/UserModel")
 const userTypeDefs = `#graphql
   
   type User {
+    _id: ID
     name: String
     username: String
     email: String
-    password: string
+  }
+
+  # Buat return object harus bikin type baru
+  type LoginResponse {
+    access_token: String
+    message: String
   }
 
   type Mutation {
     register(name: String, username: String, email: String, password: String): User
-    login(email: String, password: String): User
+    login(email: String, password: String): LoginResponse
   }
 `
 
@@ -24,40 +30,45 @@ const userResolver = {
       if (!name || !username || !email || !password) throw new Error('All fields are required')
       if (password.length < 5) throw new Error('Minimum password length is 5 characters')
       
-      let existingEmail = await UserModel.findEmail(email);
+      let existingEmail = await UserModel.findByEmail(email);
       if (existingEmail) throw new Error('Email already exists')
 
-      let existingUsername = await UserModel.findUsername(username);
+      let existingUsername = await UserModel.findByUsername(username);
       if (existingUsername) throw new Error('Username already taken')
 
-      const onlyOneAt = (email.split('@').length !== 2)
+      const onlyOneAt = (email?.split('@')?.length === 2)
 
-      const minimumOnePeriod = email.split('@')[1].includes('.')
+      const minimumOnePeriod = email?.split('@')[1]?.includes('.')
 
-      const noSuccedingPeriods = email.split('@')[1].split('.').reduce((prev, curr) => !prev ? false : curr)
+      const noSuccedingPeriods = Boolean(email?.split('@')[1]?.split('.')?.reduce((prev, curr) => !prev ? false : curr))
+
+      console.log(onlyOneAt, minimumOnePeriod, noSuccedingPeriods)
       
       if (!onlyOneAt || !noSuccedingPeriods || !minimumOnePeriod) throw new Error('Incorrect email format')
 
       let hash = await hashPassword(password);
 
-      let user = await UserModel.create({name, username, email, password: hash})
+      // Return dari insertOne MongoDB: insertedId
+      let id = await UserModel.create({name, username, email, password: hash})
 
-      return user;
+      return {_id: id, name, username, email};
     },
 
-    login: (_, {email, password}) => {
+    login: async (_, {email, password}) => {
       
-      let user = await UserModel.findEmail(email);
+      if (!email || !password) throw new Error('Email and password cannot be empty')
+
+      let user = await UserModel.findByEmail(email);
       if (!user) throw new Error('Email not found')
       
       if (!(await checkPassword(password, user.password))) throw new Error('Wrong password')
       
-      let token = signPayload({
-        id = user._id,
+      let access_token = signPayload({
+        id: user._id,
         username: user.username,
       })
       
-      return token
+      return {access_token, message: `Welcome, ${user.username}`}
     }
   }
 }

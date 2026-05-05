@@ -13,10 +13,11 @@ const postTypeDefs = `#graphql
   }
 
   type Post {
+    _id: ID
     content: String
     tags: [String]
     imgUrl: String
-    AuthorId: ObjectId
+    AuthorId: ID
     comments: [Comment]
     likes: [Like]
     createdAt: String
@@ -28,7 +29,7 @@ const postTypeDefs = `#graphql
   }
 
   type Mutation {
-    addPost(): Post
+    addPost(content: String, tags: [String], imgUrl: String, AuthorId: String, createdAt: String, updatedAt: String): Post
   }
 `
 
@@ -41,7 +42,12 @@ const postResolver = {
 
   Mutation: {
     addPost: async (_, args) => {
-      
+
     }
   }
+}
+
+module.exports = {
+  postTypeDefs,
+  postResolver
 }
