@@ -1,3 +1,5 @@
+const PostModel = require("../models/PostModel")
+
 const postTypeDefs = `#graphql
   type Comment {
     content: String
@@ -21,7 +23,7 @@ const postTypeDefs = `#graphql
     comments: [Comment]
     likes: [Like]
     createdAt: String
-    updateAt: String
+    updatedAt: String
   }
 
   type Query {
@@ -29,20 +31,65 @@ const postTypeDefs = `#graphql
   }
 
   type Mutation {
-    addPost(content: String, tags: [String], imgUrl: String, AuthorId: String, createdAt: String, updatedAt: String): Post
+    addPost(content: String, tags: [String], imgUrl: String): Post
+    commentPost(postId: ID, content: String): Comment
   }
 `
 
 const postResolver = {
   Query: {
     posts: async (_, args) => {
-
+      let posts = await PostModel.readPosts();
+      return posts;
     }
   },
 
   Mutation: {
-    addPost: async (_, args) => {
+    addPost: async (_, {content, tags, imgUrl}, contextValue) => {
+      let user = await contextValue.authentication();
 
+      if (!content) throw new Error('Post content is required');
+
+      if (imgUrl && !/https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/.test(imgUrl)) throw new Error('Invalid image url');
+
+      let post = {
+        content, tags, imgUrl,
+        AuthorId: user._id,
+        comments: [],
+        likes: [],
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+
+      let postId = await PostModel.create(post);
+
+      post._id = postId.insertedId;
+
+      return post;
+    },
+    commentPost: async (_, {postId, content}, contextValue) => {
+      let user = await contextValue.authentication()
+
+      if (!content) throw new Error('Comment cannot be empty');
+      
+      let postExists = await PostModel.findPost(postId);
+
+      if (!postExists) throw new Error('Post does not exist');
+
+      let comment = {
+        content,
+        username: user.username,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }
+
+      let status = await PostModel.commentPost(postId, comment)
+
+      console.log(status)
+      
+      if (!status.acknowledged) throw new Error('Post comment failed');
+
+      return comment;
     }
   }
 }
