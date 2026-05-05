@@ -36,6 +36,7 @@ const userResolver = {
       let existingUsername = await UserModel.findByUsername(username);
       if (existingUsername) throw new Error('Username already taken')
 
+      // TODO: Check email format using regex for shorter syntax
       const onlyOneAt = (email?.split('@')?.length === 2)
 
       const minimumOnePeriod = email?.split('@')[1]?.includes('.')
@@ -64,7 +65,7 @@ const userResolver = {
       if (!(await checkPassword(password, user.password))) throw new Error('Wrong password')
       
       let access_token = signPayload({
-        id: user._id,
+        _id: user._id,
         username: user.username,
       })
       
