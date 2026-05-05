@@ -1,3 +1,4 @@
+const { ObjectId } = require("mongodb");
 const database = require("../config/mongodb");
 
 class UserModel {
@@ -12,17 +13,17 @@ class UserModel {
   }
 
   static async findByEmail(email) {
-    const user = this.collection().findOne({email})
+    const user = await this.collection().findOne({email})
     return user;
   }
 
   static async findByUsername(username) {
-    const user = this.collection().findOne({username})
+    const user = await this.collection().findOne({username})
     return user;
   }
 
-  static async findById(_id) {
-    const user = this.collection().findOne({_id})
+  static async findById(userId) {
+    const user = await this.collection().findOne({_id: new ObjectId(userId)})
     return user;
   }
 };
