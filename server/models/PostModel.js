@@ -22,12 +22,31 @@ class PostModel {
     return await this.collection().countDocuments({_id: new ObjectId(postId)}, {limit: 1})
   }
 
+  // Returns post data
+  static async readPost(postId) {
+    return await this.collection().findOne({_id: new ObjectId(postId)})
+  }
+
   static async commentPost(postId, comment) {
     let status = await this.collection().updateOne(
       {_id: new ObjectId(postId)},
       {$push: {comments: comment}}
     );
     return status;
+  }
+
+  static async addPostLike(postId, like) {
+    return await this.collection().updateOne(
+      {_id: new ObjectId(postId)},
+      {$push: {likes: like}}
+    );
+  }
+
+  static async delPostLike(postId, like) {
+    return await this.collection().updateOne(
+      {_id: new ObjectId(postId)},
+      {$pull: {likes: like}}
+    )
   }
   
 }
