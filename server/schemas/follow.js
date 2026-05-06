@@ -51,7 +51,7 @@ const followResolver = {
       // Validation: Check if user exists
       let following;
       try {
-        following = await UserModel.findById(FollowingId);
+        following = await UserModel.getUserById(FollowingId);
       } catch (e) {
         console.log(e)
         throw new Error('User does not exist');
