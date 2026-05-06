@@ -27,7 +27,8 @@ const postTypeDefs = `#graphql
   }
 
   type Query {
-    posts: [Post]
+    getPosts: [Post]
+    getPostById(postId: ID): Post
   }
 
   type Mutation {
@@ -39,9 +40,24 @@ const postTypeDefs = `#graphql
 
 const postResolver = {
   Query: {
-    posts: async (_, args) => {
-      let posts = await PostModel.readPosts();
+    getPosts: async (_, __, contextValue) => {
+      let user = await contextValue.authentication();
+      let posts = await PostModel.getPosts();
       return posts;
+    },
+    getPostById: async (_, {postId}, contextValue) => {
+      let user = await contextValue.authentication();
+
+      if (!postId) throw new Error('Post ID cannot be empty');
+
+      let post;
+      try {
+        post = await PostModel.getPostById(postId);
+      } catch (e) {
+        console.log(e)
+        throw new Error('Post ID not found')
+      }
+      return post;
     }
   },
 
@@ -74,7 +90,7 @@ const postResolver = {
 
       if (!content) throw new Error('Comment cannot be empty');
       
-      let postExists = await PostModel.findPost(postId);
+      let postExists = await PostModel.findPostById(postId);
 
       if (!postExists) throw new Error('Post does not exist');
       
@@ -97,7 +113,7 @@ const postResolver = {
     toggleLikePost: async (_, {postId}, contextValue) => {
       let user = await contextValue.authentication();
 
-      let post = await PostModel.readPost(postId);
+      let post = await PostModel.getPostById(postId);
       if (!post) throw new Error('Post does not exist');
 
       let liked = post.likes.find((like) => like.username === user.username);

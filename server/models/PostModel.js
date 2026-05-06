@@ -6,9 +6,9 @@ class PostModel {
     return database.collection("posts")
   }
 
-  static async readPosts() {
+  static async getPosts() {
     //TODO: add pagination
-    let posts = await this.collection().find().limit(10)
+    let posts = await this.collection().find().limit(10).toArray();
     return posts;
   }
 
@@ -18,12 +18,12 @@ class PostModel {
   }
 
   // Returns boolean -> if the post exists, it returns true, if not then it returns false
-  static async findPost(postId) {
+  static async findPostById(postId) {
     return await this.collection().countDocuments({_id: new ObjectId(postId)}, {limit: 1})
   }
 
   // Returns post data
-  static async readPost(postId) {
+  static async getPostById(postId) {
     return await this.collection().findOne({_id: new ObjectId(postId)})
   }
 
@@ -48,7 +48,6 @@ class PostModel {
       {$pull: {likes: like}}
     )
   }
-  
 }
 
 module.exports = PostModel;
