@@ -14,7 +14,7 @@ async function context({req, res}) {
 
       try {
         const payload = verifyToken(token);
-        let user = await UserModel.findById(payload._id)
+        let user = await UserModel.getUserById(payload._id)
         return user
       } catch (e) {
         console.log(e)
