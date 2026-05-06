@@ -4,9 +4,10 @@ const { startStandaloneServer } = require('@apollo/server/standalone')
 const { userTypeDefs, userResolver } = require('./schemas/user')
 const context = require('./helpers/context')
 const { postTypeDefs, postResolver } = require('./schemas/post')
+const { followTypeDefs, followResolver } = require('./schemas/follow')
 
-const typeDefs = [userTypeDefs, postTypeDefs]
-const resolvers = [userResolver, postResolver]
+const typeDefs = [userTypeDefs, postTypeDefs, followTypeDefs]
+const resolvers = [userResolver, postResolver, followResolver]
 
 const server = new ApolloServer({typeDefs, resolvers});
 
