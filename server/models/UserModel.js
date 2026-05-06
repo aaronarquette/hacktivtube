@@ -12,7 +12,7 @@ class UserModel {
     return id.insertedId;
   }
 
-  static async findByEmail(email) {
+  static async getUserByEmail(email) {
     const user = await this.collection().findOne({email})
     return user;
   }
@@ -22,9 +22,19 @@ class UserModel {
     return user;
   }
 
-  static async findById(userId) {
+  static async getUserById(userId) {
     const user = await this.collection().findOne({_id: new ObjectId(userId)})
     return user;
+  }
+
+  static async searchUser(name) {
+    console.log(name)
+    let users = await this.collection().find({
+      $or: [
+        {username: {$regex: name, $options: 'i'}}, 
+        {name: {$regex: name, $options: 'i'}},
+      ]}).toArray();
+    return users;
   }
 };
 

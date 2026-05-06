@@ -18,6 +18,11 @@ const userTypeDefs = `#graphql
     message: String
   }
 
+  type Query {
+    searchUser(name: String): [User]
+    getUserById(userId: String): User
+  }
+
   type Mutation {
     register(name: String, username: String, email: String, password: String): User
     login(email: String, password: String): LoginResponse
@@ -25,12 +30,39 @@ const userTypeDefs = `#graphql
 `
 
 const userResolver = {
+  Query: {
+    searchUser: async (_, {name}, contextValue) => {
+      let user = await contextValue.authentication();
+
+      if (!name) throw new Error('Search name cannot be empty');
+
+      let users = await UserModel.searchUser(name);
+      if (!users?.length) throw new Error('User not found');
+
+      return users
+    },
+    getUserById: async (_, {userId}, contextValue) => {
+      let user = await contextValue.authentication();
+
+      if (!userId) throw new Error('User ID cannot be empty');
+
+      let profile;
+      try {
+        profile = await UserModel.getUserById(userId)
+      } catch (e) {
+        console.log(e)
+        throw new Error('User ID not found');
+      }
+      return profile;
+    }
+  },
+
   Mutation: {
     register: async (_, {name, username, email, password}) => {
       if (!name || !username || !email || !password) throw new Error('All fields are required')
       if (password.length < 5) throw new Error('Minimum password length is 5 characters')
       
-      let existingEmail = await UserModel.findByEmail(email);
+      let existingEmail = await UserModel.getUserByEmail(email);
       if (existingEmail) throw new Error('Email already exists')
 
       let existingUsername = await UserModel.findByUsername(username);
@@ -59,7 +91,7 @@ const userResolver = {
       
       if (!email || !password) throw new Error('Email and password cannot be empty')
 
-      let user = await UserModel.findByEmail(email);
+      let user = await UserModel.getUserByEmail(email);
       if (!user) throw new Error('Email not found')
       
       if (!(await checkPassword(password, user.password))) throw new Error('Wrong password')
