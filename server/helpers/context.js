@@ -21,7 +21,7 @@ async function context({req, res}) {
         throw new Error('Invalid token')
       }
     },
-    //TODO: Add authotization middleware if needed
+    //TODO: Add authorization middleware if needed
     // authorization: () => {}
   }
 }
