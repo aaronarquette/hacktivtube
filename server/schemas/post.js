@@ -1,3 +1,4 @@
+const redis = require("../config/redis");
 const PostModel = require("../models/PostModel");
 
 const postTypeDefs = `#graphql
@@ -27,12 +28,12 @@ const postTypeDefs = `#graphql
   }
 
   type Query {
-    getPosts: [Post]
-    getPostById(postId: ID): Post
+    posts: [Post]
+    postById(postId: ID): Post
   }
 
   type Mutation {
-    addPost(content: String, tags: [String], imgUrl: String): Post
+    post(content: String, tags: [String], imgUrl: String): Post
     commentPost(postId: ID, content: String): Comment
     toggleLikePost(postId: ID): Like
   }
@@ -40,12 +41,20 @@ const postTypeDefs = `#graphql
 
 const postResolver = {
   Query: {
-    getPosts: async (_, __, contextValue) => {
+    posts: async (_, __, contextValue) => {
       let user = await contextValue.authentication();
+
+      const postsCache = await redis.get("posts:all")
+      if (postsCache) {
+        // Ambil file dari cache kalo ada di cache
+        return JSON.parse(postsCache)
+      }
+
       let posts = await PostModel.getPosts();
+      await redis.set("posts:all", JSON.stringify(posts))
       return posts;
     },
-    getPostById: async (_, {postId}, contextValue) => {
+    postById: async (_, {postId}, contextValue) => {
       let user = await contextValue.authentication();
 
       if (!postId) throw new Error('Post ID cannot be empty');
@@ -62,7 +71,7 @@ const postResolver = {
   },
 
   Mutation: {
-    addPost: async (_, {content, tags, imgUrl}, contextValue) => {
+    post: async (_, {content, tags, imgUrl}, contextValue) => {
       let user = await contextValue.authentication();
 
       if (!content) throw new Error('Post content is required');
@@ -80,6 +89,7 @@ const postResolver = {
       };
 
       let postId = await PostModel.create(post);
+      await redis.del("posts:all")
 
       post._id = postId.insertedId;
 
@@ -103,6 +113,7 @@ const postResolver = {
       }
 
       let status = await PostModel.commentPost(postId, comment)
+      await redis.del('posts:all')
 
       console.log(status)
       
@@ -133,6 +144,7 @@ const postResolver = {
   
         let status = await PostModel.addPostLike(postId, like);
         if (!status.acknowledged) throw new Error('Like post failed');
+        await redis.del('posts:all')
   
         return like;
       }
