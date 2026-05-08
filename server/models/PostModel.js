@@ -8,7 +8,32 @@ class PostModel {
 
   static async getPosts() {
     //TODO: add pagination
-    let posts = await this.collection().find().limit(10).toArray();
+    const agg = [
+      /* {
+        '$limit': 10
+      }, {
+        '$skip': 1
+      },  */{
+        '$lookup': {
+          'from': 'users',
+          'localField': 'AuthorId',
+          'foreignField': '_id',
+          'as': 'authorDetail'
+        }
+      }, {
+        '$unwind': {
+          'path': '$authorDetail',
+          'preserveNullAndEmptyArrays': true
+        }
+      }, {
+        '$project': {
+          'authorDetail.password': false,
+          'authorDetail.email': false
+        }
+      }
+    ];
+
+    let posts = await this.collection().aggregate(agg).toArray();
     return posts;
   }
 
@@ -19,33 +44,59 @@ class PostModel {
 
   // Returns boolean -> if the post exists, it returns true, if not then it returns false
   static async findPostById(postId) {
-    return await this.collection().countDocuments({_id: new ObjectId(postId)}, {limit: 1})
+    return await this.collection().countDocuments({ _id: new ObjectId(postId) }, { limit: 1 })
   }
 
   // Returns post data
   static async getPostById(postId) {
-    return await this.collection().findOne({_id: new ObjectId(postId)})
+    const agg = [
+      {
+        '$match': {
+          '_id': new ObjectId(postId)
+        }
+      }, {
+        '$lookup': {
+          'from': 'users',
+          'localField': 'AuthorId',
+          'foreignField': '_id',
+          'as': 'authorDetail'
+        }
+      }, {
+        '$unwind': {
+          'path': '$authorDetail',
+          'preserveNullAndEmptyArrays': true
+        }
+      }, {
+        '$project': {
+          'authorDetail.password': false,
+          'authorDetail.email': false
+        }
+      }
+    ];
+
+    const post = await this.collection().aggregate(agg).toArray();
+    return post;
   }
 
   static async commentPost(postId, comment) {
     let status = await this.collection().updateOne(
-      {_id: new ObjectId(postId)},
-      {$push: {comments: comment}}
+      { _id: new ObjectId(postId) },
+      { $push: { comments: comment } }
     );
     return status;
   }
 
   static async addPostLike(postId, like) {
     return await this.collection().updateOne(
-      {_id: new ObjectId(postId)},
-      {$push: {likes: like}}
+      { _id: new ObjectId(postId) },
+      { $push: { likes: like } }
     );
   }
 
   static async delPostLike(postId, like) {
     return await this.collection().updateOne(
-      {_id: new ObjectId(postId)},
-      {$pull: {likes: like}}
+      { _id: new ObjectId(postId) },
+      { $pull: { likes: like } }
     )
   }
 }
