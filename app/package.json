@@ -1,5 +1,5 @@
 {
-  "name": "app",
+  "name": "hactkivtube",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -21,8 +21,8 @@
     "graphql": "^16.14.0",
     "react": "19.1.0",
     "react-native": "0.81.5",
-    "react-native-safe-area-context": "^5.7.0",
-    "react-native-screen": "^1.0.1",
+    "react-native-safe-area-context": "~5.6.0",
+    "react-native-screens": "~4.16.0",
     "rxjs": "^7.8.2"
   },
   "private": true

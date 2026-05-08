@@ -1,9 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function PostDetail() {
   return (
     <>
-      
+      <View style={styles.container} >
+        <Text>PostDetail Screen</Text>
+      </View>
     </>
   )
 }

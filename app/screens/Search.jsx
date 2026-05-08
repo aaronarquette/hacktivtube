@@ -1,9 +1,11 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 
 export default function Search() {
   return (
     <>
-      
+      <View style={styles.container} >
+        <Text>Search Screen</Text>
+      </View>
     </>
   )
 }

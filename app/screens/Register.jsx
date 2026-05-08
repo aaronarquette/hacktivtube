@@ -1,9 +1,13 @@
-import { StyleSheet } from "react-native";
+import { Link } from "@react-navigation/native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function Register() {
   return (
     <>
-      
+      <View style={styles.container} >
+        <Text>Register Screen</Text>
+        <Link screen="HomeTab">Login</Link>
+      </View>
     </>
   )
 }

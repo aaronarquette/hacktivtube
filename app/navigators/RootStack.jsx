@@ -4,7 +4,7 @@ import Login from "../screens/Login";
 import PostDetail from "../screens/PostDetail";
 import CreatePost from "../screens/CreatePost";
 import Profile from "../screens/Profile"
-import TabNavigator from "../navigators/TabNavigator";
+import TabNavigator from "./TabNavigator";
 
 const Stack = createNativeStackNavigator()
 

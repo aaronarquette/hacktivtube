@@ -41,7 +41,7 @@ export default function TabNavigator() {
         })}>
         <Tab.Screen name="Home" component={Home} />
         <Tab.Screen name="Search" component={Search} />
-        <Tab.Screen name="Profile" component={Search} />
+        <Tab.Screen name="Profile" component={Profile} />
       </Tab.Navigator>
     </>
   )
