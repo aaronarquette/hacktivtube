@@ -13,17 +13,40 @@ class UserModel {
   }
 
   static async getUserByEmail(email) {
-    const user = await this.collection().findOne({email})
+    const user = await this.collection().findOne({ email })
     return user;
   }
 
   static async findByUsername(username) {
-    const user = await this.collection().findOne({username})
+    const user = await this.collection().findOne({ username })
     return user;
   }
 
   static async getUserById(userId) {
-    const user = await this.collection().findOne({_id: new ObjectId(userId)})
+    // const user = await this.collection().findOne({_id: new ObjectId(userId)})
+    const agg = [
+      {
+        '$match': {
+          '_id': new ObjectId(userId)
+        }
+      }, {
+        '$lookup': {
+          'from': 'follows',
+          'localField': '_id',
+          'foreignField': 'FollowingId',
+          'as': 'follower'
+        }
+      }, {
+        '$lookup': {
+          'from': 'follows',
+          'localField': '_id',
+          'foreignField': 'FollowerId',
+          'as': 'following'
+        }
+      }
+    ];
+
+    const user = await this.collection().aggregate(agg).toArray()
     return user;
   }
 
@@ -31,9 +54,10 @@ class UserModel {
     console.log(name)
     let users = await this.collection().find({
       $or: [
-        {username: {$regex: name, $options: 'i'}}, 
-        {name: {$regex: name, $options: 'i'}},
-      ]}).toArray();
+        { username: { $regex: name, $options: 'i' } },
+        { name: { $regex: name, $options: 'i' } },
+      ]
+    }).toArray();
     return users;
   }
 };

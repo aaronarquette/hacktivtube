@@ -25,16 +25,6 @@ class FollowModel {
     });
     return status;
   }
-
-  static async getFollowers(userId) {
-    let followers = await this.collection().find({FollowingId: new ObjectId(userId)}).toArray();
-    return followers;
-  }
-
-  static async getFollowing(userId) {
-    let following = await this.collection().find({FollowerId: new ObjectId(userId)}).toArray();
-    return following;
-  }
 }
 
 module.exports = FollowModel;

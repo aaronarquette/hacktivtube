@@ -10,34 +10,12 @@ const followTypeDefs = `#graphql
     updatedAt: String
   }
 
-  type Query {
-    getFollowers(userId: ID): [Follow]
-    getFollowing(userId: ID): [Follow]
-  }
-
   type Mutation {
     toggleFollow(FollowingId: ID): Follow
   }
 `
 
 const followResolver = {
-  Query: {
-    getFollowers: async (_, {userId}, contextValue) => {
-      let user = await contextValue.authentication();
-
-      if (!userId) throw new Error('User ID cannot be empty');
-      let followers = await FollowModel.getFollowers(userId);
-      return followers;
-    },
-    getFollowing: async (_, {userId}, contextValue) => {
-      let user = await contextValue.authentication();
-
-      if (!userId) throw new Error('User ID cannot be empty');
-
-      let following = await FollowModel.getFollowing(userId);
-      return following;
-    }
-  },
   Mutation: {
     toggleFollow: async (_, {FollowingId}, contextValue) => {
       let user = await contextValue.authentication();

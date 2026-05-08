@@ -20,7 +20,7 @@ const userTypeDefs = `#graphql
 
   type Query {
     searchUser(name: String): [User]
-    getUserById(userId: String): User
+    userById(userId: String): User
   }
 
   type Mutation {
@@ -41,7 +41,7 @@ const userResolver = {
 
       return users
     },
-    getUserById: async (_, {userId}, contextValue) => {
+    userById: async (_, {userId}, contextValue) => {
       let user = await contextValue.authentication();
 
       if (!userId) throw new Error('User ID cannot be empty');
