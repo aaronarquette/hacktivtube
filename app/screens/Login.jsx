@@ -4,7 +4,8 @@ import { useContext, useEffect, useState } from "react";
 import { Alert, Button, StyleSheet, Text, TextInput, View } from "react-native";
 import { getItem, setItemAsync } from "expo-secure-store"
 import { AuthContext } from "../contexts/AuthContext";
-import { COLORS } from "../config/theme";
+import { COLORS, FONT_SIZES, FONT_WEIGHTS } from "../config/theme";
+import { Link } from "@react-navigation/native";
 
 const LOGIN = gql`
   mutation Login($email: String, $password: String) {
@@ -57,7 +58,7 @@ export default function Login() {
 
   return (
     <View style={styles.container} >
-      <Text>Login</Text>
+      <Text style={styles.title}>Login</Text>
       <TextInput
         placeholder="Email"
         value={email}
@@ -69,6 +70,7 @@ export default function Login() {
         value={password}
         onChangeText={setPassword}
       />
+      <Text style={styles.subtext}>Not a member? <Link screen="Register" style={styles.anchor}>Register</Link> Here</Text>
       <Button onPress={handleLogin} title="Login" color={COLORS.surface} />
     </View>
   )
@@ -80,5 +82,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  title: {
+    fontWeight: FONT_WEIGHTS.bold,
+    fontSize: FONT_SIZES.xl
+  },
+  subtext: {
+    fontSize: FONT_SIZES.sm
+  },
+  anchor: {
+    color: COLORS.accent
   },
 });
