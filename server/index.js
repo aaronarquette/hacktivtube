@@ -16,7 +16,10 @@ async function startServer() {
   // context: option dari fungsi startStandaloneServer. pake arrow function
   // return dari arrow function context bisa diakses di semua resolver pake parameter contextValue dari arrow functionnya
   const {url} = await startStandaloneServer(server, {
-    listen: {port: process.env.PORT},
+    listen: {
+      port: process.env.PORT,
+      host: process.env.HOST
+    },
     context
   })
   console.log(`My Social Media App listening in ${url}`)
