@@ -23,7 +23,7 @@ const GET_POSTS = gql`
 `
 
 export default function Home() {
-  const { loading, error, data, refetch } = await useQuery(GET_POSTS);
+  const { loading, error, data, refetch } = useQuery(GET_POSTS);
   if (loading) {
     return (
       <View >
