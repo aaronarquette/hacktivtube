@@ -1,9 +1,10 @@
 import { gql } from "@apollo/client";
 import { useMutation } from "@apollo/client/react";
-import { useContext, useState } from "react";
-import { Alert, StyleSheet, Text, TextInput, View } from "react-native";
-import { setItemAsync } from "expo-secure-store"
+import { useContext, useEffect, useState } from "react";
+import { Alert, Button, StyleSheet, Text, TextInput, View } from "react-native";
+import { getItem, setItemAsync } from "expo-secure-store"
 import { AuthContext } from "../contexts/AuthContext";
+import { COLORS } from "../config/theme";
 
 const LOGIN = gql`
   mutation Login($email: String, $password: String) {
@@ -13,19 +14,27 @@ const LOGIN = gql`
   }
 }
 `
+const VALIDATE = gql`
+  query ValidateToken($token: String) {
+  validateToken(token: $token) {
+    isValid
+  }
+}
+`
 
 export default function Login() {
   const { setIsSignedIn } = useContext(AuthContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [login] = useMutation(LOGIN);
+  const [validate] = useMutation(VALIDATE)
 
   const handleLogin = async () => {
     try {
       let response = await login({
         variables: { email, password }
       });
-      let token = response.data.login.access_token
+      let access_token = response.data.login.access_token
       await setItemAsync('access_token', access_token)
 
       setIsSignedIn(true)
@@ -33,6 +42,18 @@ export default function Login() {
       Alert.alert(e.message)
     }
   }
+
+  const verifyToken = async () => {
+    let token = getItem('access_token');
+    if (token) {
+      let response = await validate({variables: {token}});
+      setIsSignedIn(response?.data.validateToken.isValid);
+    }
+  }
+
+  useEffect(() => {
+    verifyToken();
+  }, [])
 
   return (
     <View style={styles.container} >
@@ -48,6 +69,7 @@ export default function Login() {
         value={password}
         onChangeText={setPassword}
       />
+      <Button onPress={handleLogin} title="Login" color={COLORS.surface} />
     </View>
   )
 }

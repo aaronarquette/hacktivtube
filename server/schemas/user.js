@@ -1,6 +1,6 @@
 const database = require("../config/mongodb")
 const { hashPassword, checkPassword } = require("../helpers/bcrypt")
-const { signPayload } = require("../helpers/jwt")
+const { signPayload, verifyToken } = require("../helpers/jwt")
 const UserModel = require("../models/UserModel")
 
 const userTypeDefs = `#graphql
@@ -18,9 +18,14 @@ const userTypeDefs = `#graphql
     message: String
   }
 
+  type ValidateToken {
+    isValid: Boolean
+  }
+
   type Query {
     searchUser(name: String): [User]
     userById(userId: String): User
+    validateToken(token: String): ValidateToken
   }
 
   type Mutation {
@@ -54,6 +59,16 @@ const userResolver = {
         throw new Error('User ID not found');
       }
       return profile;
+    },
+
+    validateToken: async (_, {token}) => {
+      try {
+        let response = await verifyToken(token);
+        console.log({isValid: true})
+        return {isValid: true}
+      } catch (e) {
+        return {isValid: false}
+      }
     }
   },
 

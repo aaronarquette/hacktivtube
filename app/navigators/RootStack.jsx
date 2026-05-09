@@ -27,7 +27,6 @@ export default function RootStack() {
     >
       {isSignedIn ?
         (<>
-          <Stack.Screen name="PostDetail" component={PostDetail} />
           <Stack.Screen name="HomeTab" component={TabNavigator}
             options={{
               headerShown: false
@@ -35,6 +34,7 @@ export default function RootStack() {
           />
           <Stack.Screen name="CreatePost" component={CreatePost} />
           <Stack.Screen name="Profile" component={Profile} />
+          <Stack.Screen name="PostDetail" component={PostDetail} />
         </>)
         : (<>
           <Stack.Screen name="Login" component={Login} />
