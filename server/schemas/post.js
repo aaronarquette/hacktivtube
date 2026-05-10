@@ -21,6 +21,7 @@ const postTypeDefs = `#graphql
     tags: [String]
     imgUrl: String
     AuthorId: ID
+    authorDetail: User
     comments: [Comment]
     likes: [Like]
     createdAt: String
