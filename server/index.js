@@ -9,7 +9,11 @@ const { followTypeDefs, followResolver } = require('./schemas/follow')
 const typeDefs = [userTypeDefs, postTypeDefs, followTypeDefs]
 const resolvers = [userResolver, postResolver, followResolver]
 
-const server = new ApolloServer({typeDefs, resolvers});
+const server = new ApolloServer({
+  typeDefs, 
+  resolvers, 
+  introspection: true
+});
 
 async function startServer() {
   // startStandaloneServer(server, {listen: {port?: Number}, context?: ({req, res}) => {return OBJECT isi method yg bisa dipanggil sama contextValue}})
@@ -18,7 +22,8 @@ async function startServer() {
   const {url} = await startStandaloneServer(server, {
     listen: {
       port: process.env.PORT,
-      host: process.env.HOST
+      // adds host if and only if the env variable "HOST" exists
+      ...(process.env.HOST && {host: process.env.HOST})
     },
     context
   })
