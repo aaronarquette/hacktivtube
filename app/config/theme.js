@@ -46,3 +46,26 @@ export const BORDER_RADIUS = {
   xl: 18,                  // Search bar/Pill buttons
   round: 9999,             // Channel avatars
 };
+
+export const PROFILE_COLORS = [
+  "#5D8AA8", // Air Force Blue
+  "#7FB3D5", // Soft Steel Blue
+  "#82A17E", // Sage Green
+  "#A37B73", // Muted Terra Cotta
+  "#8E7CC3", // Soft Violet
+  "#6495ED", // Cornflower Blue
+  "#769391", // Dusty Teal
+  "#B06E8A", // Muted Raspberry
+  "#C27BA0", // Antique Rose
+  "#85929E", // Cool Slate
+  "#E67E22", // Soft Carrot
+  "#45B39D", // Persian Green
+  "#F4A460", // Sandy Brown
+  "#AF7AC5", // Rich Lavender
+  "#48C9B0", // Turquoise Mid
+  "#52BE80", // Leaf Green
+  "#CD6155", // Soft Brick Red
+  "#5499C7", // Azure Blue
+  "#F5B041", // Honey Mustard
+  "#99A3A4"  // Modern Grey
+];

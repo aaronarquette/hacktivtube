@@ -1,0 +1,22 @@
+[
+  { "FollowingId": "pixel_queen", "FollowerId": "snapshot_marcus" },
+  { "FollowingId": "pixel_queen", "FollowerId": "sarah_lens" },
+  { "FollowingId": "snapshot_marcus", "FollowerId": "pixel_queen" },
+  { "FollowingId": "snapshot_marcus", "FollowerId": "dave_captures" },
+  { "FollowingId": "sarah_lens", "FollowerId": "elena_frames" },
+  { "FollowingId": "sarah_lens", "FollowerId": "jordan_view" },
+  { "FollowingId": "dave_captures", "FollowerId": "aisha_clicks" },
+  { "FollowingId": "dave_captures", "FollowerId": "liam_exposures" },
+  { "FollowingId": "elena_frames", "FollowerId": "sophia_stills" },
+  { "FollowingId": "elena_frames", "FollowerId": "noah_focus" },
+  { "FollowingId": "jordan_view", "FollowerId": "pixel_queen" },
+  { "FollowingId": "jordan_view", "FollowerId": "snapshot_marcus" },
+  { "FollowingId": "aisha_clicks", "FollowerId": "sarah_lens" },
+  { "FollowingId": "aisha_clicks", "FollowerId": "dave_captures" },
+  { "FollowingId": "liam_exposures", "FollowerId": "elena_frames" },
+  { "FollowingId": "liam_exposures", "FollowerId": "jordan_view" },
+  { "FollowingId": "sophia_stills", "FollowerId": "aisha_clicks" },
+  { "FollowingId": "sophia_stills", "FollowerId": "liam_exposures" },
+  { "FollowingId": "noah_focus", "FollowerId": "sophia_stills" },
+  { "FollowingId": "noah_focus", "FollowerId": "pixel_queen" }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Alice Johnson",
+    "email": "alice.j@example.com",
+    "username": "pixel_queen",
+    "password": "12345"
+  },
+  {
+    "name": "Marcus Chen",
+    "email": "mchen88@provider.net",
+    "username": "snapshot_marcus",
+    "password": "12345"
+  },
+  {
+    "name": "Sarah Miller",
+    "email": "smiller_photos@webmail.com",
+    "username": "sarah_lens",
+    "password": "12345"
+  },
+  {
+    "name": "David Rivera",
+    "email": "drivera@service.org",
+    "username": "dave_captures",
+    "password": "12345"
+  },
+  {
+    "name": "Elena Rodriguez",
+    "email": "elena.rod@example.com",
+    "username": "elena_frames",
+    "password": "12345"
+  },
+  {
+    "name": "Jordan Smith",
+    "email": "jsmith_visuals@provider.net",
+    "username": "jordan_view",
+    "password": "12345"
+  },
+  {
+    "name": "Aisha Khan",
+    "email": "akhan.dev@webmail.com",
+    "username": "aisha_clicks",
+    "password": "12345"
+  },
+  {
+    "name": "Liam Wilson",
+    "email": "lwilson_art@service.org",
+    "username": "liam_exposures",
+    "password": "12345"
+  },
+  {
+    "name": "Sophia Kim",
+    "email": "sophia.k@example.com",
+    "username": "sophia_stills",
+    "password": "12345"
+  },
+  {
+    "name": "Noah Taylor",
+    "email": "ntaylor_pics@provider.net",
+    "username": "noah_focus",
+    "password": "12345"
+  }
+]

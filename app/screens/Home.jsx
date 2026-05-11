@@ -6,18 +6,29 @@ import { useEffect, useState } from "react";
 import { COLORS, FONT_SIZES } from "../config/theme";
 
 const GET_POSTS = gql`
-  query Posts {
+  query AuthorDetail {
   posts {
     _id
+    content
     tags
     imgUrl
     AuthorId
+    authorDetail {
+      _id
+      name
+      username
+    }
+    comments {
+      content
+      username
+      createdAt
+      updatedAt
+    }
     likes {
       username
     }
     createdAt
     updatedAt
-    content
   }
 }
 `
@@ -35,6 +46,7 @@ export default function Home() {
     return (
       <View >
         <Text style={styles.errorText}>Loading Failed</Text>
+        <Text>{error.message}</Text>
         <Button onPress={refetch} title="Retry" color={COLORS.surface}/>
       </View>
     )
@@ -43,8 +55,8 @@ export default function Home() {
   return (
     <FlatList
       data={data?.posts}
-      renderItem={({ post, index }) => (
-        <PostCard postDetail={post} />
+      renderItem={({ item }) => (
+        <PostCard postDetail={item} />
       )}
       keyExtractor={(post, index) => index.toString()}
       contentContainerStyle={styles.container}
@@ -57,8 +69,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.surface,
     alignItems: "flex-start",
     justifyContent: "flex-start",
-    padding: 8,
-    gap: 8,
   },
   errorText: {
     color: COLORS.error,
