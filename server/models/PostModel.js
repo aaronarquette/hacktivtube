@@ -30,10 +30,15 @@ class PostModel {
           'authorDetail.password': false,
           'authorDetail.email': false
         }
-      }
+      }, {
+        '$sort': {
+          'createdAt': -1,
+        }
+      },
     ];
 
     let posts = await this.collection().aggregate(agg).toArray();
+    console.log(posts)
     return posts;
   }
 
@@ -71,10 +76,10 @@ class PostModel {
           'authorDetail.password': false,
           'authorDetail.email': false
         }
-      }
+      },
     ];
 
-    const post = await this.collection().aggregate(agg).toArray();
+    const post = await this.collection().aggregate(agg).next();
     return post;
   }
 

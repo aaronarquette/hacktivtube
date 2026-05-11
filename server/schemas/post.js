@@ -15,13 +15,19 @@ const postTypeDefs = `#graphql
     updatedAt: String
   }
 
+  type AuthorDetail {
+    _id: ID
+    name: String
+    username: String
+  }
+
   type Post {
     _id: ID
     content: String
     tags: [String]
     imgUrl: String
     AuthorId: ID
-    authorDetail: User
+    authorDetail: AuthorDetail
     comments: [Comment]
     likes: [Like]
     createdAt: String

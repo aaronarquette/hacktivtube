@@ -27,6 +27,17 @@
     },
     "plugins": [
       "expo-secure-store"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3e71b5ef-7dd8-4aa4-9ed5-49afa30da790"
+      }
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3e71b5ef-7dd8-4aa4-9ed5-49afa30da790"
+    }
   }
 }

@@ -39,12 +39,12 @@ async function seed() {
     follow.updatedAt = now
   })
 
-  // const userIds = await userTable.insertMany(users)
-  // const followIds = await followTable.insertMany(follows)
+  const userIds = await userTable.insertMany(users)
+  const followIds = await followTable.insertMany(follows)
   const postIds = await postTable.insertMany(posts)
 
-  // console.log(userIds, '<-- User Seeding Response');
-  // console.log(followIds, '<-- Follow Seeding Response'):
+  console.log(userIds, '<-- User Seeding Response');
+  console.log(followIds, '<-- Follow Seeding Response');
   console.log(postIds, '<-- Post Seeding Response');
 }
 

@@ -7,6 +7,7 @@ import Profile from "../screens/Profile"
 import TabNavigator from "./TabNavigator";
 import { useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext";
+import { COLORS, FONT_WEIGHTS } from "../config/theme";
 
 const Stack = createNativeStackNavigator()
 
@@ -17,11 +18,11 @@ export default function RootStack() {
   return (
     <Stack.Navigator screenOptions={{
       headerStyle: {
-        backgroundColor: "white",
+        backgroundColor: COLORS.black,
       },
-      headerTintColor: "#fff",
+      headerTintColor: COLORS.text,
       headerTitleStyle: {
-        fontWeight: "bold",
+        fontWeight: FONT_WEIGHTS.bold,
       }
     }}
     >

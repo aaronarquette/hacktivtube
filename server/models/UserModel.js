@@ -46,7 +46,7 @@ class UserModel {
       }
     ];
 
-    const user = await this.collection().aggregate(agg).toArray()
+    const user = await this.collection().aggregate(agg).next()
     return user;
   }
 
