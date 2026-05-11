@@ -10,12 +10,14 @@ const userTypeDefs = `#graphql
     name: String
     username: String
     email: String
+    follower: [Follow]
+    following: [Follow]
   }
 
   # Buat return object harus bikin type baru
   type LoginResponse {
+    _id: ID
     access_token: String
-    message: String
   }
 
   type ValidateToken {
@@ -116,7 +118,7 @@ const userResolver = {
         username: user.username,
       })
       
-      return {access_token, message: `Welcome, ${user.username}`}
+      return {access_token, _id: user._id}
     }
   }
 }
